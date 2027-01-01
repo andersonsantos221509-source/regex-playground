@@ -1,0 +1,52 @@
+/* Tokens visuais — proposta de design do regex-playground */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F17;
+  --surface: #161D29;
+  --surface-raised: #1E293B;
+  --border: #334155;
+  --border-control: #7C8CA3;
+  --text: #F1F5F9;
+  --text-secondary: #A7B3C4;
+  --accent: #A5B4FC;
+  --on-accent: #0B0F17;
+  --error: #FCA5A5;
+  --success: #6EE7B7;
+  --match-1: #713F12;
+  --match-2: #3730A3;
+  --match-3: #155E75;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-raised: #F1F5F9;
+  --border: #E2E8F0;
+  --border-control: #64748B;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --accent: #4338CA;
+  --on-accent: #FFFFFF;
+  --error: #B91C1C;
+  --success: #047857;
+  --match-1: #FDE68A;
+  --match-2: #C7D2FE;
+  --match-3: #A5F3FC;
+}
+
+:root {
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-mark: 6px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+}
