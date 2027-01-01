@@ -1,127 +1,122 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta
-      name="description"
-      content="Playground de regex ao vivo com highlight colorido e explicação em português."
-    />
-    <title>Regex Playground</title>
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#playground">Ir para o playground</a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Playground de regex ao vivo com destaque colorido e explicação em português." />
+  <title>Regex Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script>
+    // Aplica o tema antes da pintura para evitar piscar.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("rp-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">.*</span>
+        <h1>Regex Playground</h1>
+      </div>
+      <div class="header-actions">
+        <label for="examples" class="sr-only">Exemplos</label>
+        <select id="examples">
+          <option value="">Exemplos…</option>
+        </select>
+        <button type="button" class="btn" id="copy-regex">Copiar regex</button>
+        <button type="button" class="btn" id="copy-link">Copiar link</button>
+        <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Tema claro</button>
+        <span id="toast" class="toast" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
 
-    <header class="site-header">
-      <p class="eyebrow">Expressões regulares</p>
-      <h1>Regex Playground</h1>
-      <p class="lede">
-        Teste o padrão, veja os matches coloridos e leia a explicação de cada
-        token em português.
-      </p>
-    </header>
+  <main class="container">
+    <section class="panel" aria-labelledby="regex-label">
+      <label class="field-label" id="regex-label" for="regex">Expressão regular</label>
+      <div class="regex-row">
+        <span class="slash" aria-hidden="true">/</span>
+        <input class="regex-input mono" id="regex" type="text" spellcheck="false" autocomplete="off"
+               autocapitalize="off" autocorrect="off" aria-describedby="regex-status regex-error"
+               placeholder="Digite uma expressão ou escolha um exemplo" />
+        <span class="slash" aria-hidden="true">/</span>
+        <span class="flags-preview mono" id="flags-preview" aria-label="Flags ativas"></span>
+        <span class="status muted" id="regex-status"></span>
+      </div>
 
-    <main id="playground" class="layout">
-      <section class="panel panel-pattern" aria-labelledby="titulo-padrao">
-        <div class="panel-head">
-          <h2 id="titulo-padrao">Padrão</h2>
-          <p id="status" class="status" role="status" aria-live="polite">
-            Pronto
-          </p>
-        </div>
+      <div class="flags" role="group" aria-labelledby="flags-label">
+        <span class="flags-label" id="flags-label">Flags:</span>
+        <button type="button" class="chip" data-flag="g" aria-pressed="false" title="Global: encontra todas as correspondências"><span class="chip-check" aria-hidden="true"></span><span class="chip-flag">g</span> Global</button>
+        <button type="button" class="chip" data-flag="i" aria-pressed="false" title="Ignora maiúsculas e minúsculas"><span class="chip-check" aria-hidden="true"></span><span class="chip-flag">i</span> Ignorar maiúsc.</button>
+        <button type="button" class="chip" data-flag="m" aria-pressed="false" title="Multilinha: ^ e $ valem em cada linha"><span class="chip-check" aria-hidden="true"></span><span class="chip-flag">m</span> Multilinha</button>
+        <button type="button" class="chip" data-flag="s" aria-pressed="false" title="O ponto também corresponde a quebras de linha"><span class="chip-check" aria-hidden="true"></span><span class="chip-flag">s</span> Ponto tudo</button>
+        <button type="button" class="chip" data-flag="u" aria-pressed="false" title="Unicode: trata o padrão como sequência de pontos de código"><span class="chip-check" aria-hidden="true"></span><span class="chip-flag">u</span> Unicode</button>
+        <button type="button" class="chip" data-flag="y" aria-pressed="false" title="Fixa (sticky): corresponde apenas a partir de lastIndex"><span class="chip-check" aria-hidden="true"></span><span class="chip-flag">y</span> Fixa</button>
+      </div>
+      <p class="flag-help" id="flag-help">Passe o mouse ou foque uma flag para ver a descrição.</p>
 
-        <label class="field-label" for="pattern">Expressão regular</label>
-        <div class="pattern-shell">
-          <span class="delim" aria-hidden="true">/</span>
-          <div class="pattern-stack">
-            <pre id="pattern-highlight" class="pattern-highlight" aria-hidden="true"></pre>
-            <textarea
-              id="pattern"
-              class="pattern-input"
-              rows="1"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              aria-describedby="pattern-help status"
-            >\b[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+\b</textarea>
+      <div class="error-box" id="regex-error" role="alert" hidden>
+        <div id="regex-error-msg"></div>
+        <details>
+          <summary>Detalhe técnico</summary>
+          <code id="regex-error-detail"></code>
+        </details>
+      </div>
+    </section>
+
+    <div class="columns">
+      <div class="col-left">
+        <section class="panel" aria-labelledby="text-label">
+          <div class="panel-head">
+            <label class="field-label" id="text-label" for="text">Texto de teste</label>
+            <span>
+              <button type="button" class="btn btn-small" id="undo-clear" hidden>Desfazer</button>
+              <button type="button" class="btn btn-small" id="clear-text">Limpar</button>
+            </span>
           </div>
-          <span class="delim" aria-hidden="true">/</span>
-        </div>
-        <p id="pattern-help" class="help">
-          As cores do padrão combinam com os matches e com a explicação.
-        </p>
+          <textarea id="text" spellcheck="false" placeholder="Cole um texto para testar"></textarea>
+        </section>
 
-        <fieldset class="flags">
-          <legend>Flags</legend>
-          <div class="flag-row" role="group" aria-label="Flags da expressão">
-            <label class="flag">
-              <input type="checkbox" name="flag" value="g" checked />
-              <span>g</span>
-              <small>global</small>
-            </label>
-            <label class="flag">
-              <input type="checkbox" name="flag" value="i" />
-              <span>i</span>
-              <small>ignorar caixa</small>
-            </label>
-            <label class="flag">
-              <input type="checkbox" name="flag" value="m" />
-              <span>m</span>
-              <small>multilinha</small>
-            </label>
-            <label class="flag">
-              <input type="checkbox" name="flag" value="s" />
-              <span>s</span>
-              <small>ponto inclui linha</small>
-            </label>
-            <label class="flag">
-              <input type="checkbox" name="flag" value="u" checked />
-              <span>u</span>
-              <small>unicode</small>
-            </label>
-            <label class="flag">
-              <input type="checkbox" name="flag" value="y" />
-              <span>y</span>
-              <small>sticky</small>
-            </label>
+        <section class="panel" aria-labelledby="result-title">
+          <div class="panel-head">
+            <h2 id="result-title">Resultado</h2>
+            <span class="count" id="match-count" role="status" aria-live="polite"></span>
           </div>
-        </fieldset>
-      </section>
+          <pre class="result mono" id="result" aria-label="Texto com correspondências destacadas"></pre>
+          <p class="notice" id="result-notice" hidden></p>
 
-      <section class="panel panel-text" aria-labelledby="titulo-texto">
+          <h3 id="matches-title">Correspondências</h3>
+          <ol class="match-list" id="match-list" aria-labelledby="matches-title"></ol>
+        </section>
+      </div>
+
+      <aside class="col-right panel" aria-labelledby="explain-title">
         <div class="panel-head">
-          <h2 id="titulo-texto">Texto de teste</h2>
-          <p id="match-count" class="match-count">0 matches</p>
+          <h2 id="explain-title">Explicação</h2>
         </div>
-        <label class="field-label" for="haystack">Texto</label>
-        <div class="text-stack">
-          <pre id="text-highlight" class="text-highlight" aria-hidden="true"></pre>
-          <textarea
-            id="haystack"
-            class="text-input"
-            spellcheck="false"
-            rows="10"
-          >Ana foi a Recife em 2024.
-Bruno mora em São Paulo.
-carla chegou depois.
-O CEP é 01310-100 e o e-mail é ana@exemplo.com.</textarea>
+        <p class="summary" id="explain-summary"></p>
+        <ol class="explain-list" id="explain-list"></ol>
+        <h3>Consulta rápida</h3>
+        <div class="quick" aria-hidden="false">
+          <code>\d</code><code>\w</code><code>\s</code><code>\b</code><code>[abc]</code><code>[^abc]</code><code>.</code><code>*</code><code>+</code><code>?</code><code>{n,m}</code><code>^</code><code>$</code><code>( )</code><code>(?: )</code><code>(?&lt;nome&gt; )</code><code>(?= )</code><code>|</code>
         </div>
-      </section>
+      </aside>
+    </div>
+  </main>
 
-      <section class="panel panel-explain" aria-labelledby="titulo-explicacao">
-        <div class="panel-head">
-          <h2 id="titulo-explicacao">Explicação</h2>
-        </div>
-        <ol id="explain-list" class="explain-list"></ol>
-      </section>
-    </main>
+  <footer class="footer">Tudo roda no seu navegador; nada é enviado a servidores.</footer>
 
-    <footer class="site-footer">
-      <p>Regex Playground · highlight ao vivo · explicação em português</p>
-    </footer>
-
-    <script src="js/app.js"></script>
-  </body>
+  <script type="module" src="./src/app.js"></script>
+</body>
 </html>
