@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Playground de regex ao vivo com highlight colorido e explicação em português."
+    />
+    <title>Regex Playground</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#playground">Ir para o playground</a>
+
+    <header class="site-header">
+      <p class="eyebrow">Expressões regulares</p>
+      <h1>Regex Playground</h1>
+      <p class="lede">
+        Teste o padrão, veja os matches coloridos e leia a explicação de cada
+        token em português.
+      </p>
+    </header>
+
+    <main id="playground" class="layout">
+      <section class="panel panel-pattern" aria-labelledby="titulo-padrao">
+        <div class="panel-head">
+          <h2 id="titulo-padrao">Padrão</h2>
+          <p id="status" class="status" role="status" aria-live="polite">
+            Pronto
+          </p>
+        </div>
+
+        <label class="field-label" for="pattern">Expressão regular</label>
+        <div class="pattern-shell">
+          <span class="delim" aria-hidden="true">/</span>
+          <div class="pattern-stack">
+            <pre id="pattern-highlight" class="pattern-highlight" aria-hidden="true"></pre>
+            <textarea
+              id="pattern"
+              class="pattern-input"
+              rows="1"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              aria-describedby="pattern-help status"
+            >\b[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+\b</textarea>
+          </div>
+          <span class="delim" aria-hidden="true">/</span>
+        </div>
+        <p id="pattern-help" class="help">
+          As cores do padrão combinam com os matches e com a explicação.
+        </p>
+
+        <fieldset class="flags">
+          <legend>Flags</legend>
+          <div class="flag-row" role="group" aria-label="Flags da expressão">
+            <label class="flag">
+              <input type="checkbox" name="flag" value="g" checked />
+              <span>g</span>
+              <small>global</small>
+            </label>
+            <label class="flag">
+              <input type="checkbox" name="flag" value="i" />
+              <span>i</span>
+              <small>ignorar caixa</small>
+            </label>
+            <label class="flag">
+              <input type="checkbox" name="flag" value="m" />
+              <span>m</span>
+              <small>multilinha</small>
+            </label>
+            <label class="flag">
+              <input type="checkbox" name="flag" value="s" />
+              <span>s</span>
+              <small>ponto inclui linha</small>
+            </label>
+            <label class="flag">
+              <input type="checkbox" name="flag" value="u" checked />
+              <span>u</span>
+              <small>unicode</small>
+            </label>
+            <label class="flag">
+              <input type="checkbox" name="flag" value="y" />
+              <span>y</span>
+              <small>sticky</small>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="panel panel-text" aria-labelledby="titulo-texto">
+        <div class="panel-head">
+          <h2 id="titulo-texto">Texto de teste</h2>
+          <p id="match-count" class="match-count">0 matches</p>
+        </div>
+        <label class="field-label" for="haystack">Texto</label>
+        <div class="text-stack">
+          <pre id="text-highlight" class="text-highlight" aria-hidden="true"></pre>
+          <textarea
+            id="haystack"
+            class="text-input"
+            spellcheck="false"
+            rows="10"
+          >Ana foi a Recife em 2024.
+Bruno mora em São Paulo.
+carla chegou depois.
+O CEP é 01310-100 e o e-mail é ana@exemplo.com.</textarea>
+        </div>
+      </section>
+
+      <section class="panel panel-explain" aria-labelledby="titulo-explicacao">
+        <div class="panel-head">
+          <h2 id="titulo-explicacao">Explicação</h2>
+        </div>
+        <ol id="explain-list" class="explain-list"></ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Regex Playground · highlight ao vivo · explicação em português</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
